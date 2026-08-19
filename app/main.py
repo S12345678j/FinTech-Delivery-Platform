@@ -1,5 +1,8 @@
 from fastapi import FastAPI
 
+from app.api.loans import router as loans_router
+
+
 app = FastAPI(title="FinSecure Lending API")
 
 
@@ -15,3 +18,6 @@ def health():
     return {
         "status": "healthy"
     }
+
+
+app.include_router(loans_router)
