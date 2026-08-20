@@ -1,7 +1,15 @@
 from fastapi import FastAPI
 
-from app.api.loans import router as loans_router
+from app.models.loan import Loan
+from app.models.user import User
+from app.models.audit_log import AuditLog
 
+from app.api.loans import router as loans_router
+from app.api.auth import router as auth_router
+
+from app.services.database import Base, engine
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="FinSecure Lending API")
 
@@ -21,3 +29,4 @@ def health():
 
 
 app.include_router(loans_router)
+app.include_router(auth_router)
