@@ -1,0 +1,7 @@
+rules:
+  - id: demo-subprocess-shell
+    message: "DEMO: subprocess is using shell=True."
+    severity: ERROR
+    languages:
+      - python
+    pattern: subprocess.run(..., shell=True, ...)
